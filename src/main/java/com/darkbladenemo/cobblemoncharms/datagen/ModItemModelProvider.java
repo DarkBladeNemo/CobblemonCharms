@@ -34,6 +34,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.EXP_CHARM.get());
         basicItem(ModItems.CATCH_CHARM.get());
         basicItem(ModItems.MULTI_CHARM.get());
+        basicItem(ModItems.OVAL_CHARM.get());
 
         for (CharmType type : CharmType.getEntries()) {
             var holder = ModItems.TYPE_CHARMS.get(type);

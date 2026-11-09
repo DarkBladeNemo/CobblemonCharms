@@ -97,6 +97,9 @@ public class ModItems {
     public static final Supplier<Item> MULTI_CHARM = ITEMS.register("multi_charm",
             () -> new MultiCharm());
 
+    public static final Supplier<Item> OVAL_CHARM = ITEMS.register("oval_charm",
+            () -> new OvalCharm());
+
     // Static initializer block to register type charms
     static {
         // Register all type charms

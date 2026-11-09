@@ -5,6 +5,7 @@ import com.darkbladenemo.cobblemoncharms.common.component.EVItemData
 import com.darkbladenemo.cobblemoncharms.common.component.ExpCharmData
 import com.darkbladenemo.cobblemoncharms.common.component.IVItemData
 import com.darkbladenemo.cobblemoncharms.common.component.MultiCharmData
+import com.darkbladenemo.cobblemoncharms.common.component.OvalCharmData
 import com.darkbladenemo.cobblemoncharms.common.component.ShinyCharmData
 import com.darkbladenemo.cobblemoncharms.common.component.TypeCharmData
 import com.darkbladenemo.cobblemoncharms.common.config.Config
@@ -24,6 +25,7 @@ object ModEvents {
     private fun superEvAmount()         = if (Config.SPEC.isLoaded) Config.SUPER_EV_INCREASE_AMOUNT.get()               else 100
     private fun superIvAmount()         = if (Config.SPEC.isLoaded) Config.SUPER_IV_INCREASE_AMOUNT.get()               else 10
     private fun goldBottleCapAmount()   = if (Config.SPEC.isLoaded) Config.GOLD_BOTTLE_CAP_IV_AMOUNT.get()              else 31
+    private fun ovalMultiplier()        = if (Config.SPEC.isLoaded) Config.OVAL_CHARM_MULTIPLIER.get().toFloat()        else 1.5f
 
     @JvmStatic
     @SubscribeEvent
@@ -71,6 +73,10 @@ object ModEvents {
             builder.set(ModDataComponents.IV_ITEM_DATA.get(),
                 IVItemData(listOf("hp", "attack", "defence", "special_attack", "special_defence", "speed"),
                     goldBottleCapAmount()))
+        }
+
+        event.modify(ModItems.OVAL_CHARM.get()) { builder ->
+            builder.set(ModDataComponents.OVAL_CHARM_DATA.get(), OvalCharmData(ovalMultiplier()))
         }
     }
 }

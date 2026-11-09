@@ -3,6 +3,7 @@ package com.darkbladenemo.cobblemoncharms.common.util;
 import com.darkbladenemo.cobblemoncharms.advancement.ModAdvancement;
 import com.darkbladenemo.cobblemoncharms.common.component.CatchCharmData;
 import com.darkbladenemo.cobblemoncharms.common.component.ExpCharmData;
+import com.darkbladenemo.cobblemoncharms.common.component.OvalCharmData;
 import com.darkbladenemo.cobblemoncharms.common.component.ShinyCharmData;
 import com.darkbladenemo.cobblemoncharms.common.config.Config;
 import com.darkbladenemo.cobblemoncharms.init.ModDataComponents;
@@ -79,5 +80,15 @@ public class CharmMultiplierUtils {
     public static int countEquippedCharms(ServerPlayer player, Item charmItem) {
         AccessoriesCapability capability = AccessoriesCapability.get(player);
         return capability == null ? 0 : capability.getEquipped(charmItem).size();
+    }
+
+    public static float getOvalMultiplier(ServerPlayer player) {
+        if (!Config.ENABLE_OVAL_CHARM.get()) return 1.0f;
+        return getCharmMultiplier(player, ModItems.OVAL_CHARM.get(),
+                stack -> {
+                    OvalCharmData data = stack.get(ModDataComponents.OVAL_CHARM_DATA.get());
+                    return data != null ? data.multiplier() : Config.OVAL_CHARM_MULTIPLIER.get().floatValue();
+                },
+                ModAdvancement.OVAL_CHARM);
     }
 }

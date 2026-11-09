@@ -102,5 +102,14 @@
   "accessories.slot.shiny_charm_slot": "Shiny Charm Slot",
   "accessories.slot.type_charm_slot": "Type Charm Slot",
   "accessories.slot.utility_charm_slot": "Utility Charm Slot",
-  "accessories.slot_group.cobblemon_charms_group": "CobblemonCharms"
+  "accessories.slot_group.cobblemon_charms_group": "CobblemonCharms",
+
+  "item.cobblemoncharms.oval_charm": "Oval Charm",
+  "item.cobblemoncharms.oval_charm.tooltip": "§fSpeeds up egg production in your pastures",
+  "tooltip.cobblemoncharms.oval_boost": "§eBreeding Speed: %s§ax",
+  "item.cobblemoncharms.status.requires_cobbreeding": "§cRequires the Cobbreeding mod",
+  "message.cobblemoncharms.oval_charm_awarded": "Your pastures have been busy — you received an Oval Charm!",
+  "advancement.cobblemoncharms.oval_charm.title": "Egg-cellent Work",
+  "advancement.cobblemoncharms.oval_charm.description": "Hatch enough eggs to earn the Oval Charm",
+  "message.cobblemoncharms.shiny_charm_awarded_region": "You completed the %s Pokédex and received a Shiny Charm!"
 }

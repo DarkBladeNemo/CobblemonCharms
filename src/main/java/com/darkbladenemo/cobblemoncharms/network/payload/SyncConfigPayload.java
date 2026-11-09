@@ -17,6 +17,7 @@ public record SyncConfigPayload(
         float shinyCharmMultiplier,
         float expCharmMultiplier,
         float catchCharmMultiplier,
+        float ovalCharmMultiplier,
         float typeCharmMatchMultiplier,
         float typeCharmNonMatchMultiplier,
         double typeCharmRadius,
@@ -26,7 +27,8 @@ public record SyncConfigPayload(
         boolean enableShinyCharm,
         boolean enableExpCharm,
         boolean enableCatchCharm,
-        boolean enableMultiCharm
+        boolean enableMultiCharm,
+        boolean enableOvalCharm
 ) implements CustomPacketPayload {
 
     public static final Type<SyncConfigPayload> TYPE =
@@ -40,6 +42,7 @@ public record SyncConfigPayload(
                         buf.writeFloat(payload.shinyCharmMultiplier());
                         buf.writeFloat(payload.expCharmMultiplier());
                         buf.writeFloat(payload.catchCharmMultiplier());
+                        buf.writeFloat(payload.ovalCharmMultiplier());
                         buf.writeFloat(payload.typeCharmMatchMultiplier());
                         buf.writeFloat(payload.typeCharmNonMatchMultiplier());
                         buf.writeDouble(payload.typeCharmRadius());
@@ -50,6 +53,7 @@ public record SyncConfigPayload(
                         buf.writeBoolean(payload.enableExpCharm());
                         buf.writeBoolean(payload.enableCatchCharm());
                         buf.writeBoolean(payload.enableMultiCharm());
+                        buf.writeBoolean(payload.enableOvalCharm());
                     },
                     buf -> new SyncConfigPayload(
                             buf.readBoolean(),
@@ -59,10 +63,12 @@ public record SyncConfigPayload(
                             buf.readFloat(),
                             buf.readFloat(),
                             buf.readFloat(),
+                            buf.readFloat(),
                             buf.readDouble(),
                             buf.readDouble(),
                             buf.readBoolean(),
                             buf.readInt(),
+                            buf.readBoolean(),
                             buf.readBoolean(),
                             buf.readBoolean(),
                             buf.readBoolean(),

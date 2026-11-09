@@ -9,6 +9,7 @@ import com.darkbladenemo.cobblemoncharms.common.event.*;
 import com.darkbladenemo.cobblemoncharms.common.influence.PokeSnackTypeCharmInfluence;
 import com.darkbladenemo.cobblemoncharms.common.influence.ShinyCharmInfluence;
 import com.darkbladenemo.cobblemoncharms.common.influence.TypeCharmInfluence;
+import com.darkbladenemo.cobblemoncharms.common.util.CompatUtils;
 import com.darkbladenemo.cobblemoncharms.init.ModConditions;
 import com.darkbladenemo.cobblemoncharms.init.ModDataComponents;
 import com.darkbladenemo.cobblemoncharms.init.ModItems;
@@ -112,6 +113,7 @@ public class CobblemonCharmsMod {
             if (Config.ENABLE_EXP_CHARM.get()) event.accept(ModItems.EXP_CHARM.get());
             if (Config.ENABLE_CATCH_CHARM.get()) event.accept(ModItems.CATCH_CHARM.get());
             if (Config.ENABLE_MULTI_CHARM.get()) event.accept(ModItems.MULTI_CHARM.get());
+            if (Config.ENABLE_OVAL_CHARM.get() && CompatUtils.isCobbreedingLoaded()) event.accept(ModItems.OVAL_CHARM.get());
 
             // Type Charms
             for (Map.Entry<CharmType, DeferredHolder<Item, TypeCharm>> entry : ModItems.TYPE_CHARMS.entrySet()) {

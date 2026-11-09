@@ -60,4 +60,8 @@ public class ModDataComponents {
                             .persistent(IVItemData.CODEC)
                             .build()
             );
+
+    public static final Supplier<DataComponentType<OvalCharmData>> OVAL_CHARM_DATA =
+            DATA_COMPONENTS.register("oval_charm_data", () ->
+                    DataComponentType.<OvalCharmData>builder().persistent(OvalCharmData.CODEC).build());
 }

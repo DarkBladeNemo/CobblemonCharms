@@ -25,9 +25,11 @@ public class Config {
     public static final ModConfigSpec.BooleanValue ENABLE_SHINY_CHARM;
     public static final ModConfigSpec.BooleanValue SHINY_CHARM_AFFECTS_HONEY_LOG;
     public static final ModConfigSpec.BooleanValue SHINY_CHARM_AFFECTS_BAIT_AND_SNACKS;
+    public static final ModConfigSpec.BooleanValue SHINY_CHARM_AFFECTS_EGGS;
     public static final ModConfigSpec.BooleanValue GRANT_SHINY_CHARM_ON_ADVANCEMENT;
     public static final ModConfigSpec.DoubleValue SHINY_CHARM_MULTIPLIER;
     public static final ModConfigSpec.DoubleValue SHINY_CHARM_DEX_THRESHOLD;
+    public static final ModConfigSpec.BooleanValue SHINY_CHARM_REGIONAL_DEX;
 
     // EXP Charm
     public static final ModConfigSpec.BooleanValue ENABLE_EXP_CHARM;
@@ -41,6 +43,12 @@ public class Config {
     public static final ModConfigSpec.BooleanValue GRANT_CATCH_CHARM_ON_ADVANCEMENT;
     public static final ModConfigSpec.DoubleValue CATCH_CHARM_MULTIPLIER;
     public static final ModConfigSpec.IntValue CATCH_CHARM_REQUIRED_CAPTURES;
+
+    // Oval Charm
+    public static final ModConfigSpec.BooleanValue ENABLE_OVAL_CHARM;
+    public static final ModConfigSpec.BooleanValue GRANT_OVAL_CHARM_ON_ADVANCEMENT;
+    public static final ModConfigSpec.DoubleValue OVAL_CHARM_MULTIPLIER;
+    public static final ModConfigSpec.IntValue OVAL_CHARM_REQUIRED_HATCHES;
 
     // Multi Charm
     public static final ModConfigSpec.BooleanValue ENABLE_MULTI_CHARM;
@@ -194,6 +202,10 @@ public class Config {
         SHINY_CHARM_AFFECTS_BAIT_AND_SNACKS = BUILDER
                 .comment("If true, the Shiny Charm also boosts the shiny reroll from fishing bait (e.g. Starf Berry) and Poké Snacks")
                 .define("shiny_charm_affects_bait_and_snacks", true);
+        SHINY_CHARM_AFFECTS_EGGS = BUILDER
+                .comment("If true, the Shiny Charm also increases the shiny odds of eggs hatched through Cobbreeding.",
+                        "The charm's shiny multiplier stacks with Cobbreeding's own shiny methods.")
+                .define("shiny_charm_affects_eggs", true);
         GRANT_SHINY_CHARM_ON_ADVANCEMENT = BUILDER
                 .comment("If true, the Shiny Charm will be given as an item reward when its advancement is earned")
                 .comment("Has no effect if grant_charm_on_advancement is false")
@@ -208,6 +220,9 @@ public class Config {
                 .comment("Default: 100.0 (full national dex completion)")
                 .comment("Example: 50.0 means the charm is given at 50% completion")
                 .defineInRange("shiny_charm_dex_threshold", 100.0, 1.0, 100.0);
+        SHINY_CHARM_REGIONAL_DEX = BUILDER
+                .comment("If true, completing any regional Pokédex also grants the Shiny Charm.")
+                .define("shiny_charm_regional_dex", false);
         BUILDER.pop();
 
         BUILDER.push("EXP Charm");
@@ -244,6 +259,22 @@ public class Config {
         CATCH_CHARM_REQUIRED_CAPTURES = BUILDER
                 .comment("Total lifetime Pokémon captures required to earn the Catch Charm (default: 500)")
                 .defineInRange("catch_charm_required_captures", 500, 1, 1_000_000);
+        BUILDER.pop();
+
+        BUILDER.push("Oval Charm");
+        ENABLE_OVAL_CHARM = BUILDER
+                .comment("Enable Oval Charm item (only has an effect if Cobbreeding is installed)")
+                .define("enable_oval_charm", true);
+        GRANT_OVAL_CHARM_ON_ADVANCEMENT = BUILDER
+                .comment("If true, the Oval Charm is given as an item reward when its advancement is earned")
+                .comment("Has no effect if grant_charm_on_advancement is false")
+                .define("grant_oval_charm_on_advancement", true);
+        OVAL_CHARM_MULTIPLIER = BUILDER
+                .comment("Breeding speed multiplier for pastures you own (default: 1.5 = eggs take 1/1.5 as long)")
+                .defineInRange("oval_charm_multiplier", 1.5, 1.0, 10.0);
+        OVAL_CHARM_REQUIRED_HATCHES = BUILDER
+                .comment("Total lifetime eggs hatched required to earn the Oval Charm (default: 50)")
+                .defineInRange("oval_charm_required_hatches", 50, 1, 1_000_000);
         BUILDER.pop();
 
         BUILDER.push("Multi Charm");
@@ -411,6 +442,7 @@ public class Config {
             float shinyCharmMultiplier,
             float expCharmMultiplier,
             float catchCharmMultiplier,
+            float ovalCharmMultiplier,
             float typeCharmMatchMultiplier,
             float typeCharmNonMatchMultiplier,
             double typeCharmRadius,
@@ -420,13 +452,15 @@ public class Config {
             boolean enableShinyCharm,
             boolean enableExpCharm,
             boolean enableCatchCharm,
-            boolean enableMultiCharm
+            boolean enableMultiCharm,
+            boolean enableOvalCharm
     ) {
         CHARM_EFFECT_REQUIRES_ADVANCEMENT.set(charmEffectRequiresAdvancement);
         GRANT_CHARM_ON_ADVANCEMENT.set(grantCharmOnAdvancement);
         SHINY_CHARM_MULTIPLIER.set((double) shinyCharmMultiplier);
         EXP_CHARM_MULTIPLIER.set((double) expCharmMultiplier);
         CATCH_CHARM_MULTIPLIER.set((double) catchCharmMultiplier);
+        OVAL_CHARM_MULTIPLIER.set((double) ovalCharmMultiplier);
         TYPE_CHARM_MATCH_MULTIPLIER.set((double) typeCharmMatchMultiplier);
         TYPE_CHARM_NON_MATCH_MULTIPLIER.set((double) typeCharmNonMatchMultiplier);
         TYPE_CHARM_RADIUS.set(typeCharmRadius);
@@ -438,5 +472,6 @@ public class Config {
         ENABLE_EXP_CHARM.set(enableExpCharm);
         ENABLE_CATCH_CHARM.set(enableCatchCharm);
         ENABLE_MULTI_CHARM.set(enableMultiCharm);
+        ENABLE_OVAL_CHARM.set(enableOvalCharm);
     }
 }

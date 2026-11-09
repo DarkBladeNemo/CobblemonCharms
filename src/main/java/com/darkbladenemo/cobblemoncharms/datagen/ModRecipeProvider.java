@@ -13,6 +13,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.common.conditions.AndCondition;
 import net.neoforged.neoforge.common.conditions.ICondition;
+import net.neoforged.neoforge.common.conditions.ModLoadedCondition;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
@@ -134,6 +135,22 @@ public class ModRecipeProvider extends RecipeProvider {
                                     new ConfigCondition("enable_" + key + "_charm")
                             ))), ResourceLocation.fromNamespaceAndPath(CobblemonCharmsMod.MOD_ID, "charms/" + key + "_charm"));
         });
+
+        // Oval Charm
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.OVAL_CHARM.get())
+                .pattern("GEG")
+                .pattern("ENE")
+                .pattern("GEG")
+                .define('G', Items.GOLD_INGOT)
+                .define('E', Items.EGG)
+                .define('N', CobblemonItems.NORMAL_GEM)
+                .unlockedBy("has_normal_gem", InventoryChangeTrigger.TriggerInstance.hasItems(CobblemonItems.NORMAL_GEM))
+                .save(output.withConditions(
+                        new AndCondition(List.of(
+                                new ConfigCondition("enable_oval_charm"),
+                                new ModLoadedCondition("cobbreeding")
+                        ))
+                ), ResourceLocation.fromNamespaceAndPath(CobblemonCharmsMod.MOD_ID, "charms/oval_charm"));
     }
 
     private static RecipeOutput withCondition(RecipeOutput output, ICondition condition) {
