@@ -1,0 +1,8 @@
+{
+  "required": false,
+  "package": "com.darkbladenemo.cobblemoncharms.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "plugin": "com.darkbladenemo.cobblemoncharms.mixin.CobbreedingMixinPlugin",
+  "mixins": ["BreedingUtilitiesMixin"],
+  "injectors": { "defaultRequire": 0 }
+}

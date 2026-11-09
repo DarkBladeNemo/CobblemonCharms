@@ -1,0 +1,22 @@
+{
+  "parent": "cobblemoncharms:utility_charm/root_utility_charm",
+  "display": {
+    "icon": {
+      "id": "cobblemoncharms:oval_charm"
+    },
+    "title": {
+      "translate": "advancement.cobblemoncharms.oval_charm.title"
+    },
+    "description": {
+      "translate": "advancement.cobblemoncharms.oval_charm.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "hatch_eggs": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

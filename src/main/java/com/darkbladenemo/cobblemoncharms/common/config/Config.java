@@ -91,10 +91,14 @@ public class Config {
             bool(true, "charms", "shiny_charm", "affects_honey_log");
     public static final BooleanValue SHINY_CHARM_AFFECTS_BAIT_AND_SNACKS =
             bool(true, "charms", "shiny_charm", "affects_bait_and_snacks");
+    public static final BooleanValue SHINY_CHARM_AFFECTS_EGGS =
+            bool(true, "charms", "shiny_charm", "affects_eggs");
     public static final DoubleValue  SHINY_CHARM_MULTIPLIER =
             doubleVal(3.0, 1.0, 100.0, "charms", "shiny_charm", "multiplier");
     public static final DoubleValue  SHINY_CHARM_DEX_THRESHOLD =
             doubleVal(100.0, 1.0, 100.0, "charms", "shiny_charm", "dex_threshold");
+    public static final BooleanValue SHINY_CHARM_REGIONAL_DEX =
+            bool(false, "charms", "shiny_charm", "any_region");
     public static final BooleanValue GRANT_SHINY_CHARM_ON_ADVANCEMENT =
             bool(true, "charms", "shiny_charm", "grant_on_advancement");
 
@@ -119,6 +123,16 @@ public class Config {
             bool(true, "charms", "catch_charm", "grant_on_advancement");
     public static final IntValue CATCH_CHARM_REQUIRED_CAPTURES =
             intVal(500, 1, 1_000_000, "charms", "catch_charm", "required_captures");
+
+    // Oval Charm
+    public static final BooleanValue ENABLE_OVAL_CHARM =
+            bool(true, "charms", "oval_charm", "enabled");
+    public static final DoubleValue  OVAL_CHARM_MULTIPLIER =
+            doubleVal(1.5, 1.0, 10.0, "charms", "oval_charm", "multiplier");
+    public static final BooleanValue GRANT_OVAL_CHARM_ON_ADVANCEMENT =
+            bool(true, "charms", "oval_charm", "grant_on_advancement");
+    public static final IntValue     OVAL_CHARM_REQUIRED_HATCHES =
+            intVal(50, 1, 1_000_000, "charms", "oval_charm", "required_hatches");
 
     // Multi Charm
     public static final BooleanValue ENABLE_MULTI_CHARM =
@@ -280,6 +294,7 @@ public class Config {
             float shinyCharmMultiplier,
             float expCharmMultiplier,
             float catchCharmMultiplier,
+            float ovalCharmMultiplier,
             float typeCharmMatchMultiplier,
             float typeCharmNonMatchMultiplier,
             double typeCharmRadius,
@@ -289,6 +304,7 @@ public class Config {
             boolean enableShinyCharm,
             boolean enableExpCharm,
             boolean enableCatchCharm,
+            boolean enableOvalCharm,
             boolean enableMultiCharm
     ) {
         CHARM_EFFECT_REQUIRES_ADVANCEMENT.set(charmEffectRequiresAdvancement);
@@ -296,6 +312,7 @@ public class Config {
         SHINY_CHARM_MULTIPLIER.set(shinyCharmMultiplier);
         EXP_CHARM_MULTIPLIER.set(expCharmMultiplier);
         CATCH_CHARM_MULTIPLIER.set(catchCharmMultiplier);
+        OVAL_CHARM_MULTIPLIER.set(ovalCharmMultiplier);
         TYPE_CHARM_MATCH_MULTIPLIER.set(typeCharmMatchMultiplier);
         TYPE_CHARM_NON_MATCH_MULTIPLIER.set(typeCharmNonMatchMultiplier);
         TYPE_CHARM_RADIUS.set(typeCharmRadius);
@@ -306,6 +323,7 @@ public class Config {
         ENABLE_SHINY_CHARM.set(enableShinyCharm);
         ENABLE_EXP_CHARM.set(enableExpCharm);
         ENABLE_CATCH_CHARM.set(enableCatchCharm);
+        ENABLE_OVAL_CHARM.set(enableOvalCharm);
         ENABLE_MULTI_CHARM.set(enableMultiCharm);
     }
 

@@ -10,11 +10,13 @@ public class ModDataComponents {
 
     public static DataComponentType<ExpCharmData>   EXP_CHARM_DATA;
     public static DataComponentType<CatchCharmData> CATCH_CHARM_DATA;
+    public static DataComponentType<OvalCharmData>  OVAL_CHARM_DATA;
     public static DataComponentType<ShinyCharmData> SHINY_CHARM_DATA;
     public static DataComponentType<TypeCharmData>  TYPE_CHARM_DATA;
     public static DataComponentType<MultiCharmData> MULTI_CHARM_DATA;
     public static DataComponentType<EVItemData>     EV_ITEM_DATA;
     public static DataComponentType<IVItemData>     IV_ITEM_DATA;
+
 
     public static void register() {
         EXP_CHARM_DATA = register("exp_charm_data",
@@ -25,6 +27,11 @@ public class ModDataComponents {
         CATCH_CHARM_DATA = register("catch_charm_data",
                 DataComponentType.<CatchCharmData>builder()
                         .persistent(CatchCharmData.CODEC)
+                        .build());
+
+        OVAL_CHARM_DATA = register("oval_charm_data",
+                DataComponentType.<OvalCharmData>builder()
+                        .persistent(OvalCharmData.CODEC)
                         .build());
 
         SHINY_CHARM_DATA = register("shiny_charm_data",

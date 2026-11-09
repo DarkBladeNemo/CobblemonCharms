@@ -2,6 +2,7 @@
   "replace": false,
   "values": [
     "cobblemoncharms:exp_charm",
-    "cobblemoncharms:catch_charm"
+    "cobblemoncharms:catch_charm",
+    "cobblemoncharms:oval_charm"
   ]
 }

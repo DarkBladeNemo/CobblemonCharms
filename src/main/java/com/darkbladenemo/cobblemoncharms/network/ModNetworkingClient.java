@@ -43,6 +43,7 @@ public class ModNetworkingClient {
                                 payload.shinyCharmMultiplier(),
                                 payload.expCharmMultiplier(),
                                 payload.catchCharmMultiplier(),
+                                payload.ovalCharmMultiplier(),
                                 payload.typeCharmMatchMultiplier(),
                                 payload.typeCharmNonMatchMultiplier(),
                                 payload.typeCharmRadius(),
@@ -52,6 +53,7 @@ public class ModNetworkingClient {
                                 payload.enableShinyCharm(),
                                 payload.enableExpCharm(),
                                 payload.enableCatchCharm(),
+                                payload.enableOvalCharm(),
                                 payload.enableMultiCharm()
                         )
                 ));

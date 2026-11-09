@@ -7,6 +7,7 @@ import com.darkbladenemo.cobblemoncharms.common.item.charm.CharmType;
 import com.darkbladenemo.cobblemoncharms.init.ModItems;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
+import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditions;
 import net.minecraft.advancements.critereon.InventoryChangeTrigger;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.recipes.*;
@@ -149,6 +150,16 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                                 InventoryChangeTrigger.TriggerInstance.hasItems(material))
                         .save(output, id("charms/" + key + "_charm"));
             });
+        }
+
+        if (Config.ENABLE_OVAL_CHARM.get()) {
+            ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.OVAL_CHARM)
+                    .pattern("GEG").pattern("ENE").pattern("GEG")
+                    .define('G', Items.GOLD_INGOT).define('E', Items.EGG)
+                    .define('N', CobblemonItems.NORMAL_GEM)
+                    .unlockedBy("has_normal_gem", InventoryChangeTrigger.TriggerInstance.hasItems(CobblemonItems.NORMAL_GEM))
+                    .save(withConditions(output, ResourceConditions.allModsLoaded("cobbreeding")),
+                            id("charms/oval_charm"));
         }
     }
 

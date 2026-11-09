@@ -88,6 +88,7 @@ public class ModNetworking {
                 Config.SHINY_CHARM_MULTIPLIER.floatValue(),
                 Config.EXP_CHARM_MULTIPLIER.floatValue(),
                 Config.CATCH_CHARM_MULTIPLIER.floatValue(),
+                Config.OVAL_CHARM_MULTIPLIER.floatValue(),
                 Config.TYPE_CHARM_MATCH_MULTIPLIER.floatValue(),
                 Config.TYPE_CHARM_NON_MATCH_MULTIPLIER.floatValue(),
                 Config.TYPE_CHARM_RADIUS.get(),
@@ -97,6 +98,7 @@ public class ModNetworking {
                 Config.ENABLE_SHINY_CHARM.get(),
                 Config.ENABLE_EXP_CHARM.get(),
                 Config.ENABLE_CATCH_CHARM.get(),
+                Config.ENABLE_OVAL_CHARM.get(),
                 Config.ENABLE_MULTI_CHARM.get()
         );
     }

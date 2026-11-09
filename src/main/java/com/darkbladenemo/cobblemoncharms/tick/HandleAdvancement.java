@@ -7,11 +7,13 @@ import com.darkbladenemo.cobblemoncharms.advancement.ModAdvancement;
 import com.darkbladenemo.cobblemoncharms.common.config.Config;
 import com.darkbladenemo.cobblemoncharms.common.event.AdvancementRewardHandler;
 import com.darkbladenemo.cobblemoncharms.common.event.TypeCharmAdvancementEvents;
+import com.darkbladenemo.cobblemoncharms.common.util.CompatUtils;
 import com.darkbladenemo.cobblemoncharms.init.ModItems;
 import com.darkbladenemo.cobblemoncharms.utils.AdvancementUtils;
 import com.darkbladenemo.cobblemoncharms.utils.ItemGiveUtils;
 import com.darkbladenemo.cobblemoncharms.utils.PokedexRegionUtils;
 import net.minecraft.advancements.AdvancementHolder;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
@@ -28,6 +30,7 @@ public class HandleAdvancement {
             grantRootAdvancement(player);
             checkShinyCharmThreshold(player);
             checkCatchCharmThreshold(player);
+            checkOvalCharmThreshold(player);
             checkExpCharmThreshold(player);
             checkRegionCompletions(player);
             AdvancementRewardHandler.checkRewards(player);
@@ -51,17 +54,33 @@ public class HandleAdvancement {
 
     private static void checkShinyCharmThreshold(ServerPlayer player) {
         if (!Config.ENABLE_SHINY_CHARM.get()) return;
+
+        AdvancementHolder advancement = ModAdvancement.SHINY_CHARM.getAdvancement(player.serverLevel());
+        if (advancement == null) return;
+        if (player.getAdvancements().getOrStartProgress(advancement).isDone()) return;
+
         double threshold = Config.SHINY_CHARM_DEX_THRESHOLD.get();
-
-        if (!PokedexRegionUtils.hasReachedThreshold(player, "national", threshold)) return;
-
-        AdvancementHolder shinyCharmAdvancement =
-                ModAdvancement.SHINY_CHARM.getAdvancement(player.serverLevel());
-
-        boolean newlyGranted = AdvancementUtils.grantAdvancement(player, shinyCharmAdvancement);
-        if (newlyGranted && Config.GRANT_CHARM_ON_ADVANCEMENT.get() && Config.GRANT_SHINY_CHARM_ON_ADVANCEMENT.get()) {
-            giveShinyCharm(player, threshold);
+        String completedRegion = null;
+        boolean qualifies = PokedexRegionUtils.hasReachedThreshold(player, "national", threshold);
+        if (!qualifies && Config.SHINY_CHARM_REGIONAL_DEX.get()) {
+            completedRegion = findCompletedRegion(player);
+            qualifies = completedRegion != null;
         }
+        if (!qualifies) return;
+
+        boolean newlyGranted = AdvancementUtils.grantAdvancement(player, advancement);
+        if (newlyGranted && Config.GRANT_CHARM_ON_ADVANCEMENT.get() && Config.GRANT_SHINY_CHARM_ON_ADVANCEMENT.get()) {
+            giveShinyCharm(player, threshold, completedRegion);
+        }
+    }
+
+    private static String findCompletedRegion(ServerPlayer player) {
+        for (ModAdvancement adv : ModAdvancement.values()) {
+            String region = adv.getRegionKey();
+            if (region == null || region.equals("national")) continue;
+            if (PokedexRegionUtils.isRegionCompleted(player, region)) return region;
+        }
+        return null;
     }
 
     private static void checkCatchCharmThreshold(ServerPlayer player) {
@@ -105,10 +124,24 @@ public class HandleAdvancement {
         }
     }
 
-    private static void giveShinyCharm(ServerPlayer player, double threshold) {
+    private static void checkOvalCharmThreshold(ServerPlayer player) {
+        if (!Config.ENABLE_OVAL_CHARM.get() || !CompatUtils.isCobbreedingLoaded()) return;
+        AdvancementHolder adv = ModAdvancement.OVAL_CHARM.getAdvancement(player.serverLevel());
+        if (adv == null || player.getAdvancements().getOrStartProgress(adv).isDone()) return;
+
+        int hatched = Cobblemon.INSTANCE.getPlayerDataManager()
+                .getGenericData(player).getAdvancementData().getTotalEggsHatched();
+        if (hatched < Config.OVAL_CHARM_REQUIRED_HATCHES.get()) return;
+        AdvancementUtils.grantAdvancement(player, adv);
+    }
+
+    private static void giveShinyCharm(ServerPlayer player, double threshold, String region) {
         ItemStack charm = new ItemStack(ModItems.SHINY_CHARM);
 
-        if (threshold >= 100.0) {
+        if (region != null) {
+            ItemGiveUtils.giveOrDrop(player, charm, "message.cobblemoncharms.shiny_charm_awarded_region",
+                    Component.translatable("cobblemon.ui.pokedex.region." + region));
+        } else if (threshold >= 100.0) {
             ItemGiveUtils.giveOrDrop(player, charm, "message.cobblemoncharms.shiny_charm_awarded_full");
         } else {
             ItemGiveUtils.giveOrDrop(player, charm, "message.cobblemoncharms.shiny_charm_awarded_threshold",

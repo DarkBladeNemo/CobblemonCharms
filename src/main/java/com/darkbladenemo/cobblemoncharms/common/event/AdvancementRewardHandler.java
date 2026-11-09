@@ -34,6 +34,11 @@ public class AdvancementRewardHandler {
                 ModAdvancement.CATCH_CHARM, ModAdvancement.CATCH_CHARM_REWARDED,
                 ModItems.CATCH_CHARM, Config.ENABLE_CATCH_CHARM, Config.GRANT_CATCH_CHARM_ON_ADVANCEMENT,
                 "message.cobblemoncharms.catch_charm_awarded");
+
+        checkCharmReward(player,
+                ModAdvancement.OVAL_CHARM, ModAdvancement.OVAL_CHARM_REWARDED,
+                ModItems.OVAL_CHARM, Config.ENABLE_OVAL_CHARM, Config.GRANT_OVAL_CHARM_ON_ADVANCEMENT,
+                "message.cobblemoncharms.oval_charm_awarded");
     }
 
     private static void checkCharmReward(

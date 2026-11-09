@@ -41,17 +41,19 @@ public class ModItems {
     public static ShinyCharm SHINY_CHARM;
     public static ExpCharm   EXP_CHARM;
     public static CatchCharm CATCH_CHARM;
+    public static OvalCharm  OVAL_CHARM;
     public static MultiCharm MULTI_CHARM;
 
     public static void register() {
         // Read config values once
-        float expMultiplier       = Config.SPEC.isLoaded() ? Config.EXP_CHARM_MULTIPLIER.floatValue()        : 1.5f;
-        float catchMultiplier     = Config.SPEC.isLoaded() ? Config.CATCH_CHARM_MULTIPLIER.floatValue()      : 1.5f;
-        float shinyMultiplier     = Config.SPEC.isLoaded() ? Config.SHINY_CHARM_MULTIPLIER.floatValue()      : 3.0f;
-        float typeMatchMultiplier = Config.SPEC.isLoaded() ? Config.TYPE_CHARM_MATCH_MULTIPLIER.floatValue() : 5.0f;
-        int   evAmount            = Config.SPEC.isLoaded() ? Config.SUPER_EV_INCREASE_AMOUNT.get()                 : 100;
-        int   ivAmount            = Config.SPEC.isLoaded() ? Config.SUPER_IV_INCREASE_AMOUNT.get()                 : 10;
-        int   goldCapAmount       = Config.SPEC.isLoaded() ? Config.GOLD_BOTTLE_CAP_IV_AMOUNT.get()                : 31;
+        float expMultiplier       = Config.SPEC.isLoaded() ? Config.EXP_CHARM_MULTIPLIER.floatValue()               : 1.5f;
+        float catchMultiplier     = Config.SPEC.isLoaded() ? Config.CATCH_CHARM_MULTIPLIER.floatValue()             : 1.5f;
+        float ovalMultiplier      = Config.SPEC.isLoaded() ? Config.OVAL_CHARM_MULTIPLIER.floatValue()              : 1.5f;
+        float shinyMultiplier     = Config.SPEC.isLoaded() ? Config.SHINY_CHARM_MULTIPLIER.floatValue()             : 3.0f;
+        float typeMatchMultiplier = Config.SPEC.isLoaded() ? Config.TYPE_CHARM_MATCH_MULTIPLIER.floatValue()        : 5.0f;
+        int   evAmount            = Config.SPEC.isLoaded() ? Config.SUPER_EV_INCREASE_AMOUNT.get()                  : 100;
+        int   ivAmount            = Config.SPEC.isLoaded() ? Config.SUPER_IV_INCREASE_AMOUNT.get()                  : 10;
+        int   goldCapAmount       = Config.SPEC.isLoaded() ? Config.GOLD_BOTTLE_CAP_IV_AMOUNT.get()                 : 31;
 
         // EV Items
         SUPER_CARBOS  = register("super_carbos",  new EVBoostItem(Stats.SPEED,
@@ -109,6 +111,9 @@ public class ModItems {
         CATCH_CHARM = register("catch_charm", new CatchCharm(
                 new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)
                         .component(ModDataComponents.CATCH_CHARM_DATA, new CatchCharmData(catchMultiplier))));
+        OVAL_CHARM = register("oval_charm", new OvalCharm(
+                new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)
+                        .component(ModDataComponents.OVAL_CHARM_DATA, new OvalCharmData(ovalMultiplier))));
         MULTI_CHARM = register("multi_charm", new MultiCharm(
                 new Item.Properties().stacksTo(1).rarity(Rarity.RARE)
                         .component(ModDataComponents.MULTI_CHARM_DATA, MultiCharmData.empty())));

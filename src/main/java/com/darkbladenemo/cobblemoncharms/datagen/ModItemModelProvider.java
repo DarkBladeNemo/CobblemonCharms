@@ -39,6 +39,7 @@ public class ModItemModelProvider extends FabricModelProvider {
         generators.generateFlatItem(ModItems.SHINY_CHARM,   ModelTemplates.FLAT_ITEM);
         generators.generateFlatItem(ModItems.EXP_CHARM,     ModelTemplates.FLAT_ITEM);
         generators.generateFlatItem(ModItems.CATCH_CHARM,   ModelTemplates.FLAT_ITEM);
+        generators.generateFlatItem(ModItems.OVAL_CHARM,    ModelTemplates.FLAT_ITEM);
         generators.generateFlatItem(ModItems.MULTI_CHARM,   ModelTemplates.FLAT_ITEM);
 
         for (CharmType type : CharmType.getEntries()) {

@@ -16,6 +16,8 @@ public enum ModAdvancement {
     EXP_CHARM_REWARDED("utility_charm/exp_charm_rewarded", null),
     CATCH_CHARM("utility_charm/catch_charm", null),
     CATCH_CHARM_REWARDED("utility_charm/catch_charm_rewarded", null),
+    OVAL_CHARM("utility_charm/oval_charm", null),
+    OVAL_CHARM_REWARDED("utility_charm/oval_charm_rewarded", null),
     NORMAL_CHARM("type_charms/normal_charm", null),
     FIRE_CHARM("type_charms/fire_charm", null),
     WATER_CHARM("type_charms/water_charm", null),
