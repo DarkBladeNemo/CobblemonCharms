@@ -1,0 +1,42 @@
+{
+  "type": "cobblemon:cooking_pot",
+  "category": "misc",
+  "group": "super_candy",
+  "pattern": [
+    "BMB",
+    "MNM",
+    "BMB"
+  ],
+  "key": {
+    "B": {
+      "item": "cobblemon:enigma_berry"
+    },
+    "M": {
+      "item": "minecraft:rabbit_foot"
+    },
+    "N": {
+      "item": "cobblemon:quick_candy"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "cobblemoncharms:super_quick_candy"
+  },
+  "seasoningProcessors": [],
+  "seasoningTag": "cobblemon:empty",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:and",
+      "values": [
+        {
+          "type": "cobblemoncharms:config",
+          "key": "enable_all_iv_items"
+        },
+        {
+          "type": "cobblemoncharms:config",
+          "key": "enable_super_quick_candy"
+        }
+      ]
+    }
+  ]
+}
