@@ -91,6 +91,8 @@ public class Config {
             bool(true, "charms", "shiny_charm", "affects_honey_log");
     public static final BooleanValue SHINY_CHARM_AFFECTS_BAIT_AND_SNACKS =
             bool(true, "charms", "shiny_charm", "affects_bait_and_snacks");
+    public static final BooleanValue SHINY_CHARM_AFFECTS_FOSSILS =
+            bool(true, "charms", "shiny_charm", "affects_fossils");
     public static final BooleanValue SHINY_CHARM_AFFECTS_EGGS =
             bool(true, "charms", "shiny_charm", "affects_eggs");
     public static final DoubleValue  SHINY_CHARM_MULTIPLIER =
