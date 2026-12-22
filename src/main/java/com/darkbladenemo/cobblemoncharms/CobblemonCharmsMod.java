@@ -55,6 +55,7 @@ public class CobblemonCharmsMod {
         // Register events
         ShinyCharmEvents.register();
         ShinyBaitCharmEvents.register();
+        FossilCharmEvents.register();
         ExpCharmEvents.register();
         CatchCharmEvents.register();
         AdvancementRewardHandler.register();

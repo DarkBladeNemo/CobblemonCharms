@@ -25,6 +25,7 @@ public class Config {
     public static final ModConfigSpec.BooleanValue ENABLE_SHINY_CHARM;
     public static final ModConfigSpec.BooleanValue SHINY_CHARM_AFFECTS_HONEY_LOG;
     public static final ModConfigSpec.BooleanValue SHINY_CHARM_AFFECTS_BAIT_AND_SNACKS;
+    public static final ModConfigSpec.BooleanValue SHINY_CHARM_AFFECTS_FOSSILS;
     public static final ModConfigSpec.BooleanValue SHINY_CHARM_AFFECTS_EGGS;
     public static final ModConfigSpec.BooleanValue GRANT_SHINY_CHARM_ON_ADVANCEMENT;
     public static final ModConfigSpec.DoubleValue SHINY_CHARM_MULTIPLIER;
@@ -202,6 +203,9 @@ public class Config {
         SHINY_CHARM_AFFECTS_BAIT_AND_SNACKS = BUILDER
                 .comment("If true, the Shiny Charm also boosts the shiny reroll from fishing bait (e.g. Starf Berry) and Poké Snacks")
                 .define("shiny_charm_affects_bait_and_snacks", true);
+        SHINY_CHARM_AFFECTS_FOSSILS = BUILDER
+                .comment("If true, the Shiny Charm also boosts shiny odds from the Fossil Machine")
+                .define("shiny_charm_affects_fossils", true);
         SHINY_CHARM_AFFECTS_EGGS = BUILDER
                 .comment("If true, the Shiny Charm also increases the shiny odds of eggs hatched through Cobbreeding.",
                         "The charm's shiny multiplier stacks with Cobbreeding's own shiny methods.")
