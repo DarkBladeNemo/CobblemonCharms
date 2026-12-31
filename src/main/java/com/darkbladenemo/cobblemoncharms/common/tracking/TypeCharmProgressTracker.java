@@ -152,6 +152,8 @@ public class TypeCharmProgressTracker {
     }
 
     public static List<CharmType> getTypesFromForm(FormData form) {
+        var labels = form.getLabels();
+        if (labels.contains("mega") || labels.contains("gmax") || labels.contains("primal")) return List.of();
         List<CharmType> types = new ArrayList<>();
 
         CharmType primary = CharmType.fromElementalType(form.getPrimaryType());

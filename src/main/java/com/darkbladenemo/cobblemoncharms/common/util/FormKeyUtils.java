@@ -13,9 +13,12 @@ public final class FormKeyUtils {
         return name == null ? "" : name.toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9]", "");
     }
 
-    /** Stable cache key for a species+form pair. */
+    /** One entry per species per typing, so cosmetic forms collapse together. */
     public static String key(String speciesPath, FormData form) {
-        return speciesPath + ":" + normalize(form.getName());
+        var types = new java.util.TreeSet<String>();
+        types.add(form.getPrimaryType().getShowdownId());
+        if (form.getSecondaryType() != null) types.add(form.getSecondaryType().getShowdownId());
+        return speciesPath + ":" + types;
     }
 
     /** Case-insensitive form lookup. Returns null instead of falling back to the standard form. */
